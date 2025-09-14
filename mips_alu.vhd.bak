@@ -1,0 +1,33 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity mips_alu is
+generic (WIDTH : positive := 32);
+port (
+	alu_a : in std_logic_vector(WIDTH-1 DOWNTO 0);
+	alu_b : in std_logic_vector(WIDTH-1 DOWNTO 0);
+	sel : in std_logic_vector(4 downto 0);
+	output : out std_logic_vector(WIDTH-1 downto 0);
+	output_high : out std_logic_vector(WIDTH-1 downto 0);
+	branch_take : out std_logic);
+	IR : in std_logic_vector(4 DOWNTO 0);
+end mips_alu;
+
+architecture behv of mips_alu is
+SIGNAL z_append : std_logic_vector(WIDTH-1 DOWNTO 0) := (others => '0');
+BEGIN
+	PROCESS(sel, alu_a, alu_b)
+	variable tempout_sign : signed (WIDTH*2-1 DOWNTO 0);
+	variable tempout_unsign : unsigned (WIDTH*2-1 DOWNTO 0);
+	
+	BEGIN
+		case sel is
+		WHEN "00000" =>
+			tempout_unsign := unsigned(z_append & alu_a) + unsigned(z_append & alu_b);
+			output <= std_logic_vector(tempout_unsign(WIDTH-1 DOWNTO 0));
+			output_high <= std_logic_vector(tempout_unsigned(WIDTH*2-1 DOWNTO WIDTH);
+		WHEN "00001" =>
+			tempout_unsign := unsigned(z_append & alu_a) - unsigned(z_append & alu_b);
+			output <= std_logic_vector(tempout_unsign(WIDTH-1 DOWNTO 0));
+			output_high <= std_logic_vector(tempout_unsigned(WIDTH*2-1 DOWNTO WIDTH);

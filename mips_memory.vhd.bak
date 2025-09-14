@@ -1,0 +1,26 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity mips_memory is
+generic (WIDTH : positive := 32);
+port (
+	baddr : in std_logic_vector(7 DOWNTO 0);
+	data_in : in std_logic_vector(WIDTH-1 DOWNTO 0);
+	memRead : in std_logic;
+	memWrite : in std_logic;
+	InPort0 : in std_logic_vector(WIDTH-1 DOWNTO 0);
+	InPort0_en : in std_logic;
+	InPort1 : in std_logic_vector(WIDTH-1 DOWNTO 0);
+	InPort1_en : in std_logic;
+	clk : in std_logic;
+	OutPort : out std_logic_vector(WIDTH-1 DOWNTO 0);
+	dataOut : out std_logic_vector(WIDTH-1 DOWNTO 0);
+end mips_memory;
+
+architecture behv of mips_memory is
+BEGIN
+	PROCESS(clk)
+	BEGIN
+		IF (clk'EVENT AND clk = '1') THEN
+			

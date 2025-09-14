@@ -1,0 +1,121 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+
+entity datapath is
+	generic (WIDTH : positive := 32);
+	port (
+		pcwrite, IorD, MemRead, MemWrite, MemToReg, IRWrite : in std_logic;
+		JumpAndLink, isSigned, PCSource : in std_logic;
+		ALUOp, ALUSrcB, ALUSrcA, RegWrite, RegDst : in std_logic;
+		InPort0 : in std_logic_vector (WIDTH-1 DOWNTO 0);
+		InPort1 : in std_logic_vector (WIDTH-1 DOWNTO 0);
+		InPort0_en : in std_logic;
+		InPort1_en : in std_logic;
+		OutPort : out std_logic_vector (WIDTH-1 DOWNTO 0));
+end datapath;
+
+
+architecture behv of datapath is
+component mips_alu
+generic (WIDTH : positive := 32);
+port (
+	alu_a : in std_logic_vector(WIDTH-1 DOWNTO 0);
+	alu_b : in std_logic_vector(WIDTH-1 DOWNTO 0);
+	sel : in std_logic_vector(4 downto 0);
+	output : out std_logic_vector(WIDTH-1 downto 0);
+	output_high : out std_logic_vector(WIDTH-1 downto 0);
+	branch_take : out std_logic;
+	IR : in std_logic_vector(4 DOWNTO 0));
+end component;
+
+component alu_ctrl
+port (
+		ir : in std_logic_vector (5 DOWNTO 0)
+		OPsel : out std_logic_vector (4 DOWNTO 0);
+		ALUop : in std_logic_vector (4 DOWNTO 0);
+		HI_en : out std_logic;
+		LO_en : out std_logic;
+		ALU_LO_HI : out std_logic_vector (1 DOWNTO 0));
+end component;
+
+component mip_memory
+generic (WIDTH : positive := 32);
+port (
+	baddr : in std_logic_vector(WIDTH-1 DOWNTO 0);
+	data_in : in std_logic_vector(WIDTH-1 DOWNTO 0);
+	memRead : in std_logic;
+	memWrite : in std_logic;
+	InPort0 : in std_logic_vector(WIDTH-1 DOWNTO 0);
+	InPort0_en : in std_logic;
+	InPort1 : in std_logic_vector(WIDTH-1 DOWNTO 0);
+	InPort1_en : in std_logic;
+	clk : in std_logic;
+	OutPort : out std_logic_vector(WIDTH-1 DOWNTO 0);
+	dataOut : out std_logic_vector(WIDTH-1 DOWNTO 0));
+end component;
+
+component mux4to1
+generic (WIDTH : positive := 32);
+	PORT (d0, d1, d2, d3 : IN STD_LOGIC_VECTOR (WIDTH-1 DOWNTO 0);
+				s : IN STD_LOGIC_VECTOR (1 DOWNTO 0);
+				y : OUT STD_LOGIC_VECTOR (WIDTH-1 DOWNTO 0));
+end component;
+
+component mux2to1
+	generic (WIDTH : positive := 32);
+	PORT (d0 : IN STD_LOGIC_VECTOR (WIDTH-1 DOWNTO 0);
+			d1 : IN STD_LOGIC_VECTOR (WIDTH-1 DOWNTO 0);
+				s : IN STD_LOGIC;
+				y : OUT STD_LOGIC_VECTOR (WIDTH-1 DOWNTO 0);
+end component;
+
+component registers_file
+	generic (WIDTH : positive := 32);
+	port (
+		clk : in std_logic;
+		read_reg1 : in std_logic_vector (4 DOWNTO 0);
+		read_reg2 : in std_logic_vector (4 DOWNTO 0);
+		write_reg : in std_logic_vector (4 DOWNTO 0);
+		regWrite : in std_logic;
+		jal : in std_logic;
+		write_data : in std_logic_vector (WIDTH-1 DOWNTO 0);
+		read_data1 : out std_logic_vector (WIDTH-1 DOWNTO 0);
+		read_data2 : out std_logic_vector (WIDTH-1 DOWNTO 0));
+end component;
+
+component register_noen
+	generic (WIDTH : positive := 32);
+	port (
+		clk : in std_logic;
+		input : in std_logic_vector (WIDTH-1 DOWNTO 0)
+		output : out std_logic_vector (WIDTH-1 DOWNTO 0));
+end component;
+
+component register_en
+	generic (WIDTH : positive := 32);
+	port (
+		clk : in std_logic;
+		input : in std_logic_vector (WIDTH-1 DOWNTO 0)
+		en : in std_logic;
+		output : out std_logic_vector (WIDTH-1 DOWNTO 0));
+end component;
+
+component instruction_register
+	generic (WIDTH : positive := 32);
+	port (
+		clk : in std_logic;
+		input : in std_logic_vector (WIDTH-1 DOWNTO 0);
+		out250 : out std_logic_vector (25 downto 0);
+		ctrl_sel : out std_logic_vector (5 downto 0);
+		read_reg1 : out std_logic_vector (4 downto 0);
+		read_reg2 : out std_logic_vector (4 downto 0);
+		write_reg : out std_logic_vector (4 downto 0);
+		alu_out : out std_logic_vector (4 downto 0);
+		alu_ctrl : out std_logic_Vector (5 downto 0);
+		out150 : out std_logic_vector (15 downto 0));
+end component;
+
+begin
+end behv;

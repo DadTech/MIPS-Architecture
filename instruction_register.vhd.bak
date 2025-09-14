@@ -1,0 +1,32 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+
+entity instruction_register is
+	generic (WIDTH : positive := 32);
+	port (
+		clk : in std_logic;
+		input : in std_logic_vector (WIDTH-1 DOWNTO 0);
+		out250 : out std_logic_vector (25 downto 0);
+		out31 : out std_logic_vector (5 downto 0);
+		out25 : out std_logic_vector (4 downto 0);
+		out20 : out std_logic_vector (4 downto 0);
+		out15 : out std_logic_vector (4 downto 0);
+		out150 : out std_logic_vector (15 downto 0));
+end instruction_regsiter;
+
+architecture behv of instruction_register is
+begin
+	process (clk)
+	begin
+		if (clk'EVENT AND clk = '1') THEN
+			out250 <= input(25 downto 0);
+			out31 <= input(31 downto 26);
+			out25 <= input(25 downto 21);
+			out20 <= input(20 downto 16);
+			out15 <= input(15 downto 11);
+			out150 <= input(15 downto 0);
+		end if;
+	end process;
+end behv;

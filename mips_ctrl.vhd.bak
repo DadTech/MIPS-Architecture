@@ -1,0 +1,75 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity mips_ctrl is
+	port (
+		ir : in std_logic_vector (5 DOWNTO 0);
+		clk : in std_logic;
+		PCWriteCond : out std_logic;
+		PCWrite : out std_logic;
+		IorD : out std_logic;
+		MemRead : out std_logic;
+		MemWrite : out std_logic;
+		MemToReg : out std_logic;
+		IRWrite : out std_logic;
+		JumpAndLink : out std_logic;
+		PCSource : out std_logic_vector (1 DOWNTO 0);
+		ALUOp : out std_logic_vector (1 DOWNTO 0);
+		AluSrcB : out std_logic_vector (1 DOWNTO 0);
+		ALUSrcA : out std_logic;
+		RegWrite : out std_logic;
+		RegDst : out std_logic);
+end mips_ctrl;
+
+architecture behv of mips_ctrl is
+SIGNAL state : std_logic_vector (3 DOWNTO 0) := "0000";
+SIGNAL opcode : std_logic_vector (5 downto 0);
+begin
+	process(clk)
+		IF (clk'EVENT AND clk = '1') THEN
+			IF (state = "0000") THEN
+				MemRead <= '1';
+				MemWrite <= '0';
+				AluSrcA <= '1';
+				IRWrite <= '1';
+				IorD  <= '0';
+				AluSrcB <= "01";
+				ALUOp <= "00";
+				PCWrite <= '1';
+				PCSource <= "00";
+				opcode <= ir;
+				state <= "0001";
+			ELSIF (state = "0001") THEN
+				CASE opcode is
+					when "000000" => state <= "0110";
+					when "100011" => state <= "0010";
+					when "101011" => state <= "0010";
+					
+			ELSIF (state = "0010") THEN
+				AluSrcA <= '1';
+				AluSrcB <= "10";
+				ALUOp <= "00";
+				CASE opcode is
+					when "000000" => state <= "0110";
+					when "100011" => state <= "0011";
+					when "101011" => state <= "0100";
+				end case;
+			ELSIF (state = "0011") THEN
+				MemRead <= '1';
+				MemWrite <= '0';
+				IorD <= '1';
+				state <= "0101";
+			ELSIF (state = "0100") THEN
+				MemRead <= '0';
+				MemWrite <= '1';
+				IorD <= '1';
+				state <= "0000";
+			ELSIF (state = "0101") THEN
+				RegDst <= '1';
+				RegWrite <= '1';
+				MemToReg <= '0';
+				state <= "0000";
+			ELSIF (state = "0110") THEN
+				
+				

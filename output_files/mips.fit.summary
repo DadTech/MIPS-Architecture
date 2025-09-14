@@ -1,0 +1,18 @@
+Fitter Status : Successful - Tue Dec 03 22:35:34 2024
+Quartus Prime Version : 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+Revision Name : mips
+Top-level Entity Name : mips_datapath
+Family : MAX 10
+Device : 10M50DAF484C6GES
+Timing Models : Preliminary
+Total logic elements : 3,161 / 49,760 ( 6 % )
+    Total combinational functions : 3,066 / 49,760 ( 6 % )
+    Dedicated logic registers : 1,494 / 49,760 ( 3 % )
+Total registers : 1494
+Total pins : 80 / 360 ( 22 % )
+Total virtual pins : 0
+Total memory bits : 8,192 / 1,677,312 ( < 1 % )
+Embedded Multiplier 9-bit elements : 16 / 288 ( 6 % )
+Total PLLs : 0 / 4 ( 0 % )
+UFM blocks : 0 / 1 ( 0 % )
+ADC blocks : 0 / 2 ( 0 % )

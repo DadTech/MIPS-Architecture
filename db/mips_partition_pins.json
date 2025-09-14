@@ -1,0 +1,341 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "OutPort[0]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[1]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[2]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[3]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[4]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[5]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[6]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[7]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[8]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[9]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[10]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[11]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[12]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[13]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[14]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[15]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[16]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[17]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[18]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[19]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[20]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[21]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[22]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[23]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[24]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[25]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[26]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[27]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[28]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[29]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[30]",
+					"strict" : false
+				},
+				{
+					"name" : "OutPort[31]",
+					"strict" : false
+				},
+				{
+					"name" : "ctrl_sel[0]",
+					"strict" : false
+				},
+				{
+					"name" : "ctrl_sel[1]",
+					"strict" : false
+				},
+				{
+					"name" : "ctrl_sel[2]",
+					"strict" : false
+				},
+				{
+					"name" : "ctrl_sel[3]",
+					"strict" : false
+				},
+				{
+					"name" : "ctrl_sel[4]",
+					"strict" : false
+				},
+				{
+					"name" : "ctrl_sel[5]",
+					"strict" : false
+				},
+				{
+					"name" : "clk",
+					"strict" : false
+				},
+				{
+					"name" : "IorD",
+					"strict" : false
+				},
+				{
+					"name" : "MemWrite",
+					"strict" : false
+				},
+				{
+					"name" : "MemRead",
+					"strict" : false
+				},
+				{
+					"name" : "IRWrite",
+					"strict" : false
+				},
+				{
+					"name" : "PCSource[0]",
+					"strict" : false
+				},
+				{
+					"name" : "PCSource[1]",
+					"strict" : false
+				},
+				{
+					"name" : "pcwrite",
+					"strict" : false
+				},
+				{
+					"name" : "pcwritecond",
+					"strict" : false
+				},
+				{
+					"name" : "rst",
+					"strict" : false
+				},
+				{
+					"name" : "ALUSrcA",
+					"strict" : false
+				},
+				{
+					"name" : "ALUSrcB[1]",
+					"strict" : false
+				},
+				{
+					"name" : "ALUSrcB[0]",
+					"strict" : false
+				},
+				{
+					"name" : "isSigned",
+					"strict" : false
+				},
+				{
+					"name" : "MemToReg",
+					"strict" : false
+				},
+				{
+					"name" : "RegDst",
+					"strict" : false
+				},
+				{
+					"name" : "RegWrite",
+					"strict" : false
+				},
+				{
+					"name" : "ALUOp[1]",
+					"strict" : false
+				},
+				{
+					"name" : "ALUOp[0]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort1[9]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort1_en",
+					"strict" : false
+				},
+				{
+					"name" : "InPort0[9]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort0_en",
+					"strict" : false
+				},
+				{
+					"name" : "InPort1[8]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort0[8]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort1[7]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort0[7]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort1[6]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort0[6]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort1[5]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort0[5]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort1[4]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort0[4]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort1[3]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort0[3]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort1[2]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort0[2]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort1[1]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort0[1]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort1[0]",
+					"strict" : false
+				},
+				{
+					"name" : "InPort0[0]",
+					"strict" : false
+				},
+				{
+					"name" : "altera_reserved_tms",
+					"strict" : false
+				},
+				{
+					"name" : "altera_reserved_tck",
+					"strict" : false
+				},
+				{
+					"name" : "altera_reserved_tdi",
+					"strict" : false
+				},
+				{
+					"name" : "altera_reserved_tdo",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

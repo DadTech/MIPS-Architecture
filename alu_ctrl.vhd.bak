@@ -1,0 +1,22 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+
+entity alu_ctrl is
+	port (
+		ir : in std_logic_vector (5 DOWNTO 0)
+		OPsel : out std_logic_vector (4 DOWNTO 0);
+		ALUop : in std_logic_vector (4 DOWNTO 0);
+		HI_en : out std_logic;
+		LO_en : out std_logic;
+		ALU_LO_HI : out std_logic_vector (1 DOWNTO 0));
+end instruction_regsiter;
+
+architecture behv of alu_ctrl is
+begin
+	HI_en <= '1';
+	LO_en <= '1';
+	OPsel <= ALUop;
+	ALU_LO_HI <= "01";
+end behv;
